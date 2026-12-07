@@ -1,10 +1,9 @@
 import base64
 import logging
 from xml.sax.saxutils import escape
-
+from datetime import datetime
 import requests
-
-
+import os
 logger = logging.getLogger(__name__)
 
 
@@ -69,6 +68,13 @@ class WorkdayEIBService:
                 "spreadsheetml.sheet"
             )
         )
+        uniquefilename =(
+
+         f"Put_Cost_Center_{datetime.utcnow():%Y%m%dT%H%M%S%fZ}_"
+
+         f"{os.urandom(6).hex()}.xlsx"
+
+        )
 
         soap = f"""<soapenv:Envelope xmlns:bsvc="urn:com.workday/bsvc" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
     <soapenv:Header>
@@ -88,8 +94,8 @@ class WorkdayEIBService:
                 <wd:Data_Source>true</wd:Data_Source>
                 <wd:Field_Override_Data>
                     <wd:Field_Name>Integration Attachment</wd:Field_Name>
-                    <wd:Attachment_Data wd:Content_Type="text/xml;charset=UTF-8" wd:Filename={filename} wd:Encoding="base64" wd:Compressed="true">
-                        <wd:File_ID>{filename}</wd:File_ID>
+                    <wd:Attachment_Data wd:Content_Type="text/xml;charset=UTF-8" wd:Filename="{uniquefilename}" wd:Encoding="base64" wd:Compressed="true">
+                        <wd:File_ID>{uniquefilename}</wd:File_ID>
                         <wd:File_Content>
                         {base64_content}
                         </wd:File_Content>
@@ -387,4 +393,4 @@ class WorkdayEIBService:
             "message": (
                 "Cost Center EIB launch request accepted by Workday."
             ),
-        }
+        } 
