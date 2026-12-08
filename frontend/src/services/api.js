@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "https://crispy-memory-qrjx75pq46c49x5-8000.app.github.dev/api",
+  baseURL: import.meta.env.VITE_API_BASE_URL || "https://improved-garbanzo-4q97996xjr65fj45j-8000.app.github.dev/api",
 });
 
 API.interceptors.request.use((config) => {
